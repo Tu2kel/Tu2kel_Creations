@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Imperio, Product & Supply Capabilities</title>
+  <style>
+    /* =========================
+       PAGE + PRINT
+       ========================= */
+    @page { size: letter; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: #0b0b0d;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #f1f1f3;
+    }
+
+    /* PRINT BUTTON STYLE */
+    .print-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      background: #8b0d1a;
+      color: white;
+      border: 1px solid #f9f295;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      z-index: 9999;
+      transition: transform 0.2s;
+    }
+    .print-btn:hover { transform: scale(1.05); background: #b31224; }
+
+    .page {
+      width: 816px;   /* 8.5in * 96 */
+      height: 1056px; /* 11in * 96 */
+      margin: 0 auto;
+      position: relative;
+      background: radial-gradient(1200px 900px at 20% 20%, rgba(255,255,255,0.06), rgba(0,0,0,0.0) 55%),
+                  linear-gradient(180deg, #09090b 0%, #07070a 100%);
+      overflow: hidden;
+    }
+
+    /* PRINT OVERRIDES */
+    @media print {
+      .print-btn { display: none !important; }
+      body { background: none !important; }
+      .page {
+        margin: 0 !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+
+    /* =========================
+       IMPERIO TOKENS
+       ========================= */
+    :root{
+      --imperio-red: #8b0d1a;
+      --imperio-red-2: #b31224;
+
+      --gold-grad: linear-gradient(
+        to bottom,
+        #cf972d 22%,
+        #f9f295 45%,
+        #e0aa3e 50%,
+        #b8860b 55%,
+        #f9f295 78%
+      );
+
+      --panel: rgba(255,255,255,0.06);
+      --panel-2: rgba(255,255,255,0.04);
+      --stroke: rgba(255,255,255,0.10);
+      --stroke-2: rgba(255,255,255,0.14);
+      --muted: rgba(241,241,243,0.70);
+      --muted-2: rgba(241,241,243,0.55);
+    }
+
+    .gold-text{
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* =========================
+       GRID LAYOUT
+       ========================= */
+    .grid{
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      padding: 18px 18px 16px 18px;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    /* =========================
+       SIDEBAR
+       ========================= */
+    .sidebar{
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-block{
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(139,13,26,0.30), rgba(255,255,255,0.03));
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .brand-row{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo{
+      width: 110px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.55));
+      margin: -5px -10px 0 -10px;
+    }
+
+    .brand-name{
+      line-height: 1.05;
+    }
+    .brand-name .top{
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      font-size: 18px;
+    }
+    .brand-name .sub{
+      margin-top: 2px;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tagline{
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .badge{
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.25);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-grad);
+      border: 1px solid rgba(0,0,0,0.25);
+    }
+
+    .box{
+      border: 1px solid var(--stroke);
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 12px 12px;
+    }
+
+    .box-title{
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(241,241,243,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .kv{
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 6px 10px;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+    .k{ color: var(--muted-2); }
+    .v{ color: rgba(241,241,243,0.92); font-weight: 600; }
+
+    .small{
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .qr-row{
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .qr{
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.25);
+      object-fit: cover;
+    }
+
+    /* =========================
+       MAIN
+       ========================= */
+    .main{
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero{
+      position: relative;
+      border: 1px solid var(--stroke-2);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 12px;
+      min-height: 150px;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(500px 220px at 25% 20%, rgba(139,13,26,0.30), rgba(0,0,0,0) 60%),
+        radial-gradient(400px 200px at 80% 20%, rgba(249,242,149,0.10), rgba(0,0,0,0) 55%);
+      pointer-events:none;
+    }
+
+    .hero-left{ position: relative; z-index: 1; }
+    .hero-right{ position: relative; z-index: 1; }
+
+    .doc-title{
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .doc-sub{
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+      max-width: 420px;
+    }
+
+    .founder-card{
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.25);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .founder-img{
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.02) saturate(1.02);
+    }
+
+    .founder-meta{
+      padding: 10px 10px;
+    }
+
+    .founder-meta .name{
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+    .founder-meta .role{
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .two-col{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .section{
+      border: 1px solid var(--stroke);
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 12px 12px;
+    }
+
+    .section h3{
+      margin: 0 0 8px 0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: rgba(241,241,243,0.85);
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+    }
+
+    .bullets{
+      margin: 0;
+      padding-left: 16px;
+      color: rgba(241,241,243,0.92);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .bullets li{ margin: 4px 0; }
+
+    .metric{
+      margin-top: 8px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(139,13,26,0.18);
+      font-size: 12px;
+      line-height: 1.35;
+      color: rgba(241,241,243,0.92);
+    }
+
+    .metric b{
+      font-weight: 900;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer{
+      margin-top: auto;
+      border-top: 1px solid rgba(255,255,255,0.10);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: rgba(241,241,243,0.55);
+      font-size: 10.5px;
+      line-height: 1.25;
+    }
+
+    /* Force background colors and images in print */
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  </style>
+</head>
+
+<body>
+  <button class="print-btn" onclick="window.print()">Print Statement / Save PDF</button>
+
+  <div class="page">
+    <div class="grid">
+
+      <aside class="sidebar">
+
+        <div class="brand-block">
+          <div class="brand-row">
+            <img class="logo" src="logos.png" alt="Imperio Logo" />
+            <div class="brand-name">
+              <div class="top gold-text">IMPERIO</div>
+              <div class="sub">Product, Supply, <br> Procurement Support</div>
+            </div>
+          </div>
+
+          <div class="tagline">
+            The House of Kel LLC, doing business as Imperio Talent Solutions, SDVOSB.
+            Government-ready product sourcing, procurement support, and delivery coordination… built for recurring buys.
+          </div>
+
+          <div class="badge">
+            <span class="dot"></span>
+            <span>SDVOSB • Mission Support Supplier</span>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">
+            Company Snapshot
+            <span class="gold-text" style="font-weight:900;">Ready Now</span>
+          </div>
+
+          <div class="kv">
+            <div class="k">Legal</div><div class="v">The House of Kel LLC</div>
+            <div class="k">DBA</div><div class="v">Imperio Talent Solutions</div>
+
+            <div class="k">Founder</div><div class="v">Anthony Kelley</div>
+            <div class="k">Email</div><div class="v">anthony@imperiovita.co</div>
+            <div class="k">Phone</div><div class="v">(254) 226-5216</div>
+
+            <div class="k">UEI</div><div class="v">[UEI HERE]</div>
+            <div class="k">CAGE</div><div class="v">[CAGE HERE]</div>
+          </div>
+
+          <div style="height:10px"></div>
+
+          <div class="small">
+            Service Area, Nationwide, agency and prime contractor support.
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">Codes</div>
+          <div class="kv">
+            <div class="k">NAICS</div><div class="v">[ADD NAICS LIST]</div>
+            <div class="k">PSC</div><div class="v">[ADD PSC LIST]</div>
+          </div>
+
+          <div style="height:10px"></div>
+
+          <div class="small">
+            Tip, keep NAICS broad but truthful, use PSC to signal the buying lanes you want.
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">QR</div>
+          <div class="qr-row">
+            <img class="qr" src="qr.png" alt="QR Code (optional)" />
+            <div class="small">
+              Link this to your capability landing page, SAM profile, or a one-page line card.
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+      <main class="main">
+
+        <section class="hero">
+          <div class="hero-left">
+            <h1 class="doc-title">
+              <span class="gold-text">PRODUCT & SUPPLY</span> CAPABILITY STATEMENT
+            </h1>
+
+            <div class="doc-sub">
+              Low-friction product sourcing, procurement support, and delivery coordination for recurring operational needs…
+              without boxing the firm into a single niche. Built to support agencies directly, and support primes as a supply partner.
+            </div>
+
+            <div class="metric">
+              Founder background includes <b>$1.5B+</b> in government equipment and supply accountability,
+              with 21 years of U.S. Army senior logistics leadership (S4, Supply NCOIC).
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="founder-card">
+              <img class="founder-img" src="founder.png" alt="Founder Image" />
+              <div class="founder-meta">
+                <p class="name gold-text">Anthony Kelley</p>
+                <div class="role">
+                  Founder & CEO, <br> The House of Kel LLC<br/>
+                  DBA, Imperio Talent Solutions<br/>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="two-col">
+
+          <section class="section">
+            <h3>
+              Core Product, Supply Capabilities
+              <span class="gold-text" style="font-weight:900;">Fast, Repeatable</span>
+            </h3>
+            <ul class="bullets">
+              <li>General product procurement, sourcing, and delivery coordination</li>
+              <li>Administrative and office supplies, consumables, small equipment</li>
+              <li>Facilities and maintenance supplies, safety gear, PPE, janitorial items</li>
+              <li>Operational mission support materials, packaging, labeling, kitting support</li>
+              <li>Vendor sourcing, quote support, purchase tracking, status reporting</li>
+              <li>Rapid fulfillment support for recurring, low-dollar, high-frequency buys</li>
+            </ul>
+          </section>
+
+          <section class="section">
+            <h3>
+              Differentiators
+              <span class="gold-text" style="font-weight:900;">Credibility</span>
+            </h3>
+            <ul class="bullets">
+              <li>SDVOSB, mission-first execution, compliance-driven approach</li>
+              <li>21-year senior logistics leader, S4 and Supply NCOIC background</li>
+              <li>Managed accountability across <b>$1.5B+</b> in equipment and supplies</li>
+              <li>Hazmat 61 and ammunition handling certification experience</li>
+              <li>Clear communication, clean documentation, predictable follow-through</li>
+            </ul>
+          </section>
+
+        </div>
+
+        <div class="two-col">
+
+          <section class="section">
+            <h3>Past Performance</h3>
+            <ul class="bullets">
+              <li>13+ years coordinating movement, storage, and replenishment of operational supplies</li>
+              <li>Led recurring procurement cycles, inventory controls, and audit readiness</li>
+              <li>Supported sustained operations with disciplined logistics planning, and rapid response execution</li>
+            </ul>
+            <div class="small" style="margin-top:8px;">
+              Past performance is described as government operational supply leadership experience.
+            </div>
+          </section>
+
+          <section class="section">
+            <h3>Execution, Quality Controls</h3>
+            <ul class="bullets">
+              <li>Quote capture, vendor comparison, buyer-ready option sets</li>
+              <li>Order tracking, delivery confirmation, issue resolution</li>
+              <li>Standardized documentation, status updates, receipt support</li>
+              <li>Controlled scope, no overpromising, reliable cadence</li>
+            </ul>
+          </section>
+
+        </div>
+
+        <div class="footer">
+          <div>
+            <span class="gold-text" style="font-weight:900;">The House of Kel LLC</span>, DBA <span class="gold-text" style="font-weight:900;">Imperio Talent Solutions</span>…
+            SDVOSB
+          </div>
+          <div>
+            Contact, Anthony Kelley… (254) 226-5216… anthony@imperiovita.co
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+</body>
+</html>
